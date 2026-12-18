@@ -76,3 +76,12 @@ Known limitations:
 - A mapping result does not by itself establish sample purity, biological function, or experimental validity.
 
 This experiment can demonstrate that the student has begun applying computational methods to real, accessioned biological sequence data, while learning to distinguish a simple exact-match baseline from a more complete read-alignment method. It should be described as a small exploratory computational experiment, not advanced bioinformatics research.
+
+## Sources
+
+- Biotite's [sequencing quality-control example](https://www.biotite-python.org/latest/examples/gallery/sequence/sequencing/quality_control.html) identifies ERR266411 as a whole-genome sequencing run for *Escherichia* virus phiX174 and demonstrates retrieving it with the SRA Toolkit.
+- NCBI's [PhiX174 RefSeq record](https://www.ncbi.nlm.nih.gov/nuccore/NC_001422.1) identifies the versioned complete genome used as the reference.
+- NCBI's [SRA download guide](https://www.ncbi.nlm.nih.gov/sra/docs/sradownload/) documents public-run retrieval with `prefetch` and FASTQ conversion with `fasterq-dump`.
+- ENA's [programmatic retrieval documentation](https://ena-docs.readthedocs.io/en/latest/retrieval/programmatic-access/advanced-search.html) describes its API for retrieving run-level data and metadata.
+- The [Bowtie 2 manual](https://bowtie-bio.sourceforge.net/bowtie2/manual.shtml) documents end-to-end alignment, scoring thresholds, and SAM output.
+

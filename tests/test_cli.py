@@ -35,7 +35,7 @@ class CommandLineInterfaceTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp_dir:
             ref, reads = self.make_inputs(
                 temp_dir,
-                reads="@r1\nAAA\n+\nIII\n@r2\nGGG\n+\nIII\n@r3\nTTT\n+\nIII\n",
+                reads="@r1\nAAA\n+\nIII\n@r2\nGGG\n+\nIII\n@r3\nACA\n+\nIII\n",
             )
             result = self.run_cli("--reference", ref, "--reads", reads, "--seed-length", 3)
         self.assertEqual(result.returncode, 0, result.stderr)

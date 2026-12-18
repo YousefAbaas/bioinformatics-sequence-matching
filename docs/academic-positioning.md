@@ -53,6 +53,7 @@ When using this repository in an application, CV, or interview:
 
 - Describe it as an introductory educational practical that you organised, refactored, tested, and documented.
 - Distinguish your software-engineering contribution from the original coursework exercise.
+- Follow the university's and scholarship's rules on disclosing AI assistance. Do not claim sole or independent authorship for code or documentation that was generated or materially edited with AI assistance; be ready to explain and defend every component you present.
 - State clearly that the current tests use synthetic data.
 - Present quality-aware processing, real-dataset evaluation, indexing, and alignment as future learning directions unless and until they are implemented and verified.
 - Do not use this project as evidence of advanced bioinformatics research, clinical impact, or biological discoveries.

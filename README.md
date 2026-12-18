@@ -42,6 +42,10 @@ The practical's wider teaching material also discusses k-mer indexing, ordered l
 
 See [RELEASE_NOTES.md](RELEASE_NOTES.md) for the proposed 1.0.0 release scope, verification record, reproducibility commands, and known limitations. The GitHub Release and version tag have not yet been published.
 
+## Reproducible real-data experiment
+
+See [the PhiX174 experiment](experiments/phix174/README.md) for a documented protocol using public sequencing reads (ERR266411), the NCBI RefSeq genome (NC_001422.1), and a carefully qualified comparison between the current 30-base exact-seed check and strict full-read Bowtie 2 mapping. The protocol is reproducible; results are not claimed until the workflow has actually been run and its outputs checked.
+
 ## Study and interview preparation
 
 See [docs/current-implementation-guide.md](docs/current-implementation-guide.md) for a walkthrough of the current implementation, its algorithm, complexity, command-line behaviour, test coverage, limitations, and academic interview practice questions. The guide describes only implemented features; k-mer indexing remains future work.

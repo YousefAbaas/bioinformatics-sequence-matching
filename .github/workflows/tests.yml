@@ -16,3 +16,5 @@ jobs:
           python-version: "3.11"
       - name: Run unit tests
         run: python -m unittest discover -s tests -v
+      - name: Check experiment shell script syntax
+        run: bash -n scripts/run_phix174_experiment.sh

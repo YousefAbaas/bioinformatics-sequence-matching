@@ -144,3 +144,5 @@ A future research-oriented extension could investigate quality-aware read filter
 
 For the UM NL Brightlands Talent Scholarship, this project can support the academic-fit narrative for the MSc Systems Biology and Bioinformatics. It cannot replace the scholarship's broader evidence of academic excellence, active citizenship, personal development potential, ambassador commitment, or willingness to complete the mandatory thesis-internship assignment for a Brightlands company.
 
+For a concise, consistent explanation of the transition from Informatics Engineering to bioinformatics—including application wording, interview framing, and a realistic learning progression—see [Academic Positioning: From Informatics Engineering to Bioinformatics](academic-positioning.md).
+

@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.DS_Store
+
+# Input datasets are not included in this repository.
+data/*
+!data/README.md
+*.fa
+*.fasta
+*.fastq
+*.fq

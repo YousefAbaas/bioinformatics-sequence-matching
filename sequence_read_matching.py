@@ -30,8 +30,8 @@ def read_fasta(path: str | Path) -> str:
     records avoids creating artificial matches across concatenated contigs.
     """
     fasta_path = Path(path)
-    records: list[str] = []
-    current: list[str] = []
+    current: list[str] | None = None
+    header_count = 0
 
     try:
         with fasta_path.open("r", encoding="utf-8") as handle:
@@ -40,22 +40,34 @@ def read_fasta(path: str | Path) -> str:
                 if not line:
                     continue
                 if line.startswith(">"):
-                    if current:
-                        records.append("".join(current))
-                        current = []
+                    header_count += 1
+                    if header_count > 1:
+                        raise ValueError(
+                            f"Expected exactly one FASTA record in '{fasta_path}', "
+                            "but found more than one."
+                        )
+                    if not line[1:].strip():
+                        raise ValueError(f"Empty FASTA header on line {line_number}")
+                    current = []
                     continue
+                if current is None:
+                    raise ValueError(
+                        f"FASTA sequence data appears before the header on line {line_number}"
+                    )
                 current.append(_validate_dna(line, label=f"FASTA line {line_number}"))
     except OSError as exc:
         raise OSError(f"Could not read FASTA file '{fasta_path}': {exc}") from exc
 
-    if current:
-        records.append("".join(current))
-    if len(records) != 1 or not records[0]:
+    if header_count != 1 or not current:
         raise ValueError(
-            f"Expected exactly one non-empty FASTA record in '{fasta_path}', "
-            f"found {len(records)}. This practical is designed for one reference sequence."
+            f"Expected exactly one non-empty FASTA record in '{fasta_path}'. "
+            f"Found {header_count} header(s) and "
+            f"{len(current) if current is not None else 0} sequence line(s)."
         )
-    return records[0]
+    sequence = "".join(current)
+    if not sequence:
+        raise ValueError(f"FASTA record in '{fasta_path}' has an empty sequence")
+    return sequence
 
 
 def read_fastq_sequences(path: str | Path, limit: int | None = None) -> list[str]:

@@ -27,6 +27,10 @@ This is an introductory educational exercise, **not a production read aligner**.
 
 The practical's wider teaching material also discusses k-mer indexing, ordered lists, hash tables, suffix arrays, sequence alignment, dynamic programming, BLAST and protein sequence analysis. Those topics should not be interpreted as implemented by the script in this repository. The original and refactored scripts here implement the functions listed above only.
 
+## Study and interview preparation
+
+See [docs/current-implementation-guide.md](docs/current-implementation-guide.md) for a walkthrough of the current implementation, its algorithm, complexity, command-line behaviour, test coverage, limitations, and academic interview practice questions. The guide describes only implemented features; k-mer indexing remains future work.
+
 ## Requirements
 
 - Python 3.10 or later

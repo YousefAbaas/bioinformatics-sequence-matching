@@ -65,7 +65,7 @@ class SequenceReadMatchingTests(unittest.TestCase):
             for quality in ("I I ", "éIII"):
                 with self.subTest(quality=quality):
                     path.write_text(
-                        f"@read1\\nACGT\\n+\\n{quality}\\n",
+                        f"@read1\nACGT\n+\n{quality}\n",
                         encoding="utf-8",
                     )
                     with self.assertRaisesRegex(ValueError, "Invalid FASTQ quality character"):

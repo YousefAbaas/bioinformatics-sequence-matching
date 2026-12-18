@@ -3,12 +3,13 @@
 # DNA Sequence Read Matching — Bioinformatics Practical
 
 **Author:** Yousef Abbas  
-**Academic context:** Fifth-year Bioinformatics Practical Labs, Homs University  
+**Academic background:** Final-year Informatics Engineering student, Software Engineering and Information Systems, Homs University  
+**Project context:** Introductory DNA sequence-matching practical  
 **Language:** Python 3.10+ (standard library only)
 
 ## Overview
 
-This repository documents an introductory Python practical on handling DNA sequencing reads and checking exact matches against a reference sequence.
+This repository documents my first practical step in applying an Informatics Engineering background to biological sequence data: an introductory Python exercise in handling DNA sequencing reads and checking exact matches against a reference sequence.
 
 The original coursework script supplied with the practical is preserved in **source/original_practical.py**. The top-level **sequence_read_matching.py** is a separately labelled, cleaned and documented refactor. The refactor adds input validation, command-line arguments, clearer errors and an automated test suite.
 

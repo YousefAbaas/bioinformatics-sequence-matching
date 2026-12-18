@@ -76,7 +76,7 @@ def read_fastq_sequences(path: str | Path, limit: int | None = None) -> list[str
     Quality strings are checked for matching lengths but are not analysed.
     Set limit to process only the first N reads, as in the original exercise.
     """
-    if limit is not None and limit < 1:
+    if limit is not None and (isinstance(limit, bool) or not isinstance(limit, int) or limit < 1):
         raise ValueError("limit must be a positive integer or None")
 
     fastq_path = Path(path)
@@ -95,7 +95,7 @@ def read_fastq_sequences(path: str | Path, limit: int | None = None) -> list[str
 
                 if not sequence_line or not plus_line or not quality_line:
                     raise ValueError(f"Incomplete FASTQ record {record_number} in '{fastq_path}'")
-                if not header.startswith("@"):
+                if not header.startswith("@") or not header[1:].strip():
                     raise ValueError(f"Invalid FASTQ header in record {record_number}")
                 if not plus_line.startswith("+"):
                     raise ValueError(f"Invalid FASTQ separator in record {record_number}")
@@ -157,8 +157,10 @@ def count_reads_with_exact_seed_match(
     has multiple occurrences or matches on both strands.
     """
     reference = _validate_dna(reference, label="Reference sequence")
-    if seed_length < 1:
+    if isinstance(seed_length, bool) or not isinstance(seed_length, int) or seed_length < 1:
         raise ValueError("seed_length must be a positive integer")
+    if not reference:
+        raise ValueError("reference must not be empty")
 
     total_reads = 0
     matched_reads = 0

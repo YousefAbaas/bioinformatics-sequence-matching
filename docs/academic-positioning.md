@@ -51,7 +51,7 @@ A concise and accurate way to explain the repository is:
 
 When using this repository in an application, CV, or interview:
 
-- Describe it as an introductory educational practical that you organised, refactored, tested, and documented.
+- Describe it as an introductory educational practical that you worked to organise, refactor, test, and document. Be precise about which parts you personally implemented and which parts involved coursework material, collaboration, or AI assistance.
 - Distinguish your software-engineering contribution from the original coursework exercise.
 - Follow the university's and scholarship's rules on disclosing AI assistance. Do not claim sole or independent authorship for code or documentation that was generated or materially edited with AI assistance; be ready to explain and defend every component you present.
 - State clearly that the current tests use synthetic data.

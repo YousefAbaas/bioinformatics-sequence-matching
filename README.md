@@ -1,3 +1,5 @@
+[![Python tests](https://github.com/YousefAbaas/bioinformatics-sequence-matching/actions/workflows/tests.yml/badge.svg)](https://github.com/YousefAbaas/bioinformatics-sequence-matching/actions/workflows/tests.yml)
+
 # DNA Sequence Read Matching — Bioinformatics Practical
 
 **Author:** Yousef Abbas  

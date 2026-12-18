@@ -112,7 +112,7 @@ Try answering these aloud without reading the guide:
 9. Are FASTQ quality scores used? What validation is performed on them?
 10. Name three limitations that prevent this from being described as a production read aligner.
 
-A strong interview answer should distinguish clearly between what the code does, what the wider course covered, and what could be implemented as future work.
+A strong interview answer should distinguish clearly between what the code does, what the wider course covered, what you personally contributed, and what could be implemented as future work. Follow applicable academic rules on disclosing AI assistance, and be prepared to explain every implementation choice.
 
 ## 10. Suggested next learning step
 
@@ -134,7 +134,7 @@ These tasks are relevant to the computational side of Systems Biology and Bioinf
 
 ### How to discuss the project in an academic application or interview
 
-Describe it as an educational DNA read-matching practical that you independently organised, refactored, validated, tested, and documented. Explain one concrete example of forward/reverse-complement matching and be ready to discuss the limitations of exact seed matching.
+Describe it as an educational DNA read-matching practical that you worked to organise, refactor, validate, test, and document. Be precise about your personal contribution and disclose collaboration or AI assistance where required. Explain one concrete example of forward/reverse-complement matching and be ready to discuss the limitations of exact seed matching.
 
 Do not describe the repository as a production read mapper, a complete sequencing pipeline, or a real-world biomedical discovery. The tests use synthetic examples; no real-dataset performance benchmark or biological validation is reported.
 

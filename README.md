@@ -14,11 +14,13 @@ The original coursework script supplied with the practical is preserved in **sou
 
 ## Relevance to Systems Biology and Bioinformatics
 
-This practical provides a small, explainable starting point for working with DNA sequencing data: parsing FASTA/FASTQ records, validating nucleotide symbols, handling reverse-complement orientation, and testing exact sequence matches. These are foundational computational tasks that connect to the broader sequence-data analysis taught in Systems Biology and Bioinformatics.
+As a final-year Informatics Engineering student, I am beginning to apply my software-engineering and computational background to biological data. This repository records one concrete first step: an introductory Python practical for handling DNA sequencing reads and checking exact seed matches against a reference.
 
-The project demonstrates implementation discipline through input validation, automated tests, command-line use, documentation, and continuous integration. It does **not** demonstrate a complete sequencing pipeline, biological interpretation, statistical modelling, or production-scale analysis. It has not been benchmarked on real sequencing datasets.
+The practical covers FASTA/FASTQ parsing, nucleotide validation, reverse-complement handling, and exact sequence matching. I have organised and extended the exercise with clearer function responsibilities, input validation, a command-line interface, automated tests, documentation, and continuous integration. These practices show how I am transferring skills from software engineering—structured implementation, testing, data validation, and reproducibility—to a bioinformatics problem.
 
-A natural next stage of learning would be to add quality-aware read handling, benchmark against an authorised real dataset, and compare the current naive search with a separately tested indexing or alignment approach. These are future directions, not features claimed by this repository. The project is relevant preparation for further study; it is not evidence by itself of eligibility for, or selection for, the UM NL Brightlands Talent Scholarship or a Brightlands thesis-internship placement.
+This is an emerging foundation, not a claim of advanced bioinformatics expertise. The program does **not** perform full read alignment, biological interpretation, statistical modelling, or production-scale analysis. It has not been benchmarked on real sequencing datasets. Quality-aware processing, real-dataset evaluation, and indexed or alignment-based comparisons are future learning directions, not implemented features.
+
+The academic transition and the project's scope are explained in [Academic Positioning: From Informatics Engineering to Bioinformatics](docs/academic-positioning.md). The project can support an honest academic-fit narrative for Systems Biology and Bioinformatics, but it does not by itself establish scholarship eligibility, selection, or a Brightlands thesis-internship placement.
 
 ## What is implemented
 

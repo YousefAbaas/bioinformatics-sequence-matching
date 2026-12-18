@@ -73,5 +73,37 @@ class SequenceReadMatchingTests(unittest.TestCase):
         self.assertEqual((matched, total), (2, 3))
 
 
+    def test_fastq_reader_rejects_invalid_header(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            path = Path(temp_dir) / "bad_header.fastq"
+            path.write_text("read1\\nACGT\\n+\\nIIII\\n", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "Invalid FASTQ header"):
+                read_fastq_sequences(path)
+
+    def test_fastq_reader_rejects_invalid_separator(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            path = Path(temp_dir) / "bad_separator.fastq"
+            path.write_text("@read1\\nACGT\\n-\\nIIII\\n", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "Invalid FASTQ separator"):
+                read_fastq_sequences(path)
+
+    def test_fastq_reader_rejects_truncated_record(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            path = Path(temp_dir) / "truncated.fastq"
+            path.write_text("@read1\\nACGT\\n+\\n", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "Incomplete FASTQ record"):
+                read_fastq_sequences(path)
+
+    def test_fastq_reader_rejects_unsupported_dna_symbols(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            path = Path(temp_dir) / "invalid_dna.fastq"
+            path.write_text("@read1\\nACGX\\n+\\nIIII\\n", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "unsupported DNA symbols"):
+                read_fastq_sequences(path)
+
+    def test_naive_search_rejects_empty_pattern(self):
+        with self.assertRaisesRegex(ValueError, "pattern must not be empty"):
+            naive_exact_matches("", "ACGT")
+
 if __name__ == "__main__":
     unittest.main()

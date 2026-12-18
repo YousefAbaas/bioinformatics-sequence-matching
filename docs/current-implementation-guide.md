@@ -85,7 +85,7 @@ In this code, `N` is treated as an ordinary exact-match symbol: `N` matches `N`,
 
 ## 8. What the current tests cover
 
-The current validation branch contains 25 unit tests using small synthetic inputs and temporary files. They cover:
+The current validation branch contains 35 unit tests using small synthetic inputs and temporary files. They cover:
 
 - reverse-complement generation and exact matching at overlapping, zero-based offsets;
 - FASTA sequence concatenation, uppercasing, and rejection of missing, empty, or multiple records;
@@ -95,7 +95,7 @@ The current validation branch contains 25 unit tests using small synthetic input
 - short reads, empty references, and the literal (non-wildcard) treatment of N;
 - forward and reverse-complement matching, including reverse-only hits and multiple occurrences without double-counting a read.
 
-These tests verify the implemented behaviour on controlled examples. They do not measure performance or establish biological accuracy on a real sequencing dataset. The GitHub Actions workflow runs the unit-test suite on pushes and pull requests.
+These tests verify the implemented behaviour on controlled examples. They do not measure performance or establish biological accuracy on a real sequencing dataset. The command-line interface is also tested in subprocesses: help output, successful summaries and percentages, positive limits, the zero-means-all convention, missing arguments, invalid parameters, malformed FASTA/FASTQ files, and missing input paths. The GitHub Actions workflow runs the full unit-test suite on pushes and pull requests.
 
 ## 9. Interview practice questions
 

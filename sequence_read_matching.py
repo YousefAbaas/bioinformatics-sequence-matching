@@ -104,6 +104,11 @@ def read_fastq_sequences(path: str | Path, limit: int | None = None) -> list[str
                     sequence_line.strip(), label=f"FASTQ sequence in record {record_number}"
                 )
                 quality = quality_line.rstrip("\r\n")
+                if any(ord(char) < 33 or ord(char) > 126 for char in quality):
+                    raise ValueError(
+                        f"Invalid FASTQ quality character in record {record_number}; "
+                        "quality characters must be printable ASCII (33-126)"
+                    )
                 if len(sequence) != len(quality):
                     raise ValueError(
                         f"Sequence/quality length mismatch in FASTQ record {record_number}"

@@ -55,6 +55,14 @@ Use **--limit 0** to process all reads in the FASTQ file.
 
 The program reports how many reads had at least one exact match for the selected seed length, considering both the read and its reverse complement.
 
+### Command-line behaviour
+
+- Both `--reference` and `--reads` are required.
+- `--seed-length` must be a positive integer.
+- `--limit` defaults to 1000; a positive value processes at most that many reads, while `0` processes all reads.
+- Invalid input files or parameter values are reported through argparse as command-line errors (exit status 2).
+- `--help` prints usage information and exits successfully (status 0).
+
 ## Tests
 
 Run the test suite with:

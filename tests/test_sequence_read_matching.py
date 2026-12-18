@@ -59,6 +59,18 @@ class SequenceReadMatchingTests(unittest.TestCase):
             self.assertEqual(read_fastq_sequences(path, limit=1), ["ACGT"])
             self.assertEqual(read_fastq_sequences(path), ["ACGT", "TGCA"])
 
+    def test_fastq_reader_rejects_non_printable_quality_characters(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            path = Path(temp_dir) / "invalid_quality.fastq"
+            for quality in ("I I ", "éIII"):
+                with self.subTest(quality=quality):
+                    path.write_text(
+                        f"@read1\\nACGT\\n+\\n{quality}\\n",
+                        encoding="utf-8",
+                    )
+                    with self.assertRaisesRegex(ValueError, "Invalid FASTQ quality character"):
+                        read_fastq_sequences(path)
+
     def test_fastq_reader_rejects_quality_length_mismatch(self):
         with tempfile.TemporaryDirectory() as temp_dir:
             path = Path(temp_dir) / "bad.fastq"

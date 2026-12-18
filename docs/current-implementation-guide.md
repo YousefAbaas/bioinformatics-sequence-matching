@@ -119,3 +119,28 @@ A strong interview answer should distinguish clearly between what the code does,
 Before adding an optimization, be able to trace one short example by hand: choose a reference, a read, and a seed length; write the forward seed, its reverse complement, every matching offset, and the final matched/total counts.
 
 Only after the current implementation is understood should a separate k-mer indexing experiment be designed, tested, and benchmarked against this naive baseline.
+
+## 11. How this practical connects to Systems Biology and Bioinformatics
+
+This repository is a modest computational foundation rather than a complete bioinformatics workflow. Its relevant learning outcomes are:
+
+- handling common sequence-data containers (single-record FASTA and four-line FASTQ);
+- validating nucleotide sequences and basic FASTQ structure;
+- representing the opposite DNA strand through reverse complementation;
+- finding exact sequence occurrences and understanding zero-based coordinates;
+- testing software behaviour systematically and documenting reproducible command-line use.
+
+These tasks are relevant to the computational side of Systems Biology and Bioinformatics, where sequence data are one of several data types used to investigate biological systems. The current program does not interpret biological function, model biological networks, analyse multi-omics data, or infer a biological conclusion.
+
+### How to discuss the project in an academic application or interview
+
+Describe it as an educational DNA read-matching practical that you independently organised, refactored, validated, tested, and documented. Explain one concrete example of forward/reverse-complement matching and be ready to discuss the limitations of exact seed matching.
+
+Do not describe the repository as a production read mapper, a complete sequencing pipeline, or a real-world biomedical discovery. The tests use synthetic examples; no real-dataset performance benchmark or biological validation is reported.
+
+### Credible next steps
+
+A future research-oriented extension could investigate quality-aware read filtering, evaluate the method on an authorised public sequencing dataset, and compare naive exact matching with an indexed or alignment-based method. Each extension should have its own tests, reproducible benchmark, and explicit description of assumptions. None of these extensions is implemented in the current repository.
+
+For the UM NL Brightlands Talent Scholarship, this project can support the academic-fit narrative for the MSc Systems Biology and Bioinformatics. It cannot replace the scholarship's broader evidence of academic excellence, active citizenship, personal development potential, ambassador commitment, or willingness to complete the mandatory thesis-internship assignment for a Brightlands company.
+

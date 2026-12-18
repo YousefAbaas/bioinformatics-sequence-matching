@@ -51,11 +51,11 @@ class FastqSubsetTests(unittest.TestCase):
 class SamSummaryTests(unittest.TestCase):
     def test_counts_only_primary_mapped_and_unmapped_records(self):
         sam_text = (
-            "@HD\\tVN:1.6\\tSO:unsorted\\n"
-            "r1\\t0\\tref\\t1\\t42\\t4M\\t*\\t0\\t0\\tACGT\\t!!!!\\n"
-            "r2\\t4\\t*\\t0\\t0\\t*\\t*\\t0\\t0\\tTGCA\\t####\\n"
-            "r1\\t256\\tref\\t5\\t10\\t4M\\t*\\t0\\t0\\tACGT\\t!!!!\\n"
-            "r3\\t2048\\tref\\t9\\t20\\t4M\\t*\\t0\\t0\\tAAAA\\t$$$$\\n"
+            "@HD\tVN:1.6\tSO:unsorted\n"
+            "r1\t0\tref\t1\t42\t4M\t*\t0\t0\tACGT\t!!!!\n"
+            "r2\t4\t*\t0\t0\t*\t*\t0\t0\tTGCA\t####\n"
+            "r1\t256\tref\t5\t10\t4M\t*\t0\t0\tACGT\t!!!!\n"
+            "r3\t2048\tref\t9\t20\t4M\t*\t0\t0\tAAAA\t$$$$\n"
         )
         with tempfile.TemporaryDirectory() as directory:
             sam = Path(directory) / "reads.sam"

@@ -1,0 +1,68 @@
+# DNA Sequence Read Matching — Bioinformatics Practical
+
+**Author:** Yousef Abbas  
+**Academic context:** Fifth-year Bioinformatics Practical Labs, Homs University  
+**Language:** Python 3.10+ (standard library only)
+
+## Overview
+
+This repository documents an introductory Python practical on handling DNA sequencing reads and checking exact matches against a reference sequence.
+
+The original coursework script supplied with the practical is preserved in **source/original_practical.py**. The top-level **sequence_read_matching.py** is a separately labelled, cleaned and documented refactor. The refactor adds input validation, command-line arguments, clearer errors and an automated test suite.
+
+## What is implemented
+
+- Reading a single-record reference genome from FASTA.
+- Reading sequence records from standard four-line FASTQ.
+- Generating a DNA reverse complement (A ↔ T, C ↔ G, N ↔ N).
+- Finding all exact pattern occurrences with a straightforward naive search.
+- Checking the first *k* bases of each read against both orientations of the reference.
+- Counting each read once when at least one exact hit is found.
+
+## Scope and limitations
+
+This is an introductory educational exercise, **not a production read aligner**. Matching is exact: mismatches, insertions and deletions are not allowed, and FASTQ quality scores are not used. Naive matching has time complexity O(n × m), where n is the reference length and m is the pattern length.
+
+The practical's wider teaching material also discusses k-mer indexing, ordered lists, hash tables, suffix arrays, sequence alignment, dynamic programming, BLAST and protein sequence analysis. Those topics should not be interpreted as implemented by the script in this repository. The original and refactored scripts here implement the functions listed above only.
+
+## Requirements
+
+- Python 3.10 or later
+- No third-party Python packages
+
+## Input data
+
+The original practical refers to these input files:
+
+- **phix.fa** — reference genome in FASTA format
+- **ERR266411_1.first1000.fastq** — sequencing reads used in the exercise
+
+The datasets were not present among the supplied materials when this repository was prepared, so they are not included. Place authorised copies in a local **data/** directory. The Git ignore rules exclude FASTA and FASTQ files to avoid committing external or potentially large datasets.
+
+## Run
+
+From the repository root:
+
+    python sequence_read_matching.py \
+      --reference data/phix.fa \
+      --reads data/ERR266411_1.first1000.fastq \
+      --seed-length 30 \
+      --limit 1000
+
+Use **--limit 0** to process all reads in the FASTQ file.
+
+The program reports how many reads had at least one exact match for the selected seed length, considering both the read and its reverse complement.
+
+## Tests
+
+Run the test suite with:
+
+    python -m unittest discover -s tests -v
+
+The tests use small synthetic sequences and temporary files. The original coursework datasets are not required.
+
+## Provenance and academic integrity
+
+The file in **source/** preserves the original practical script provided for this exercise. The top-level refactor, tests, repository structure and documentation are separate organisation and improvement work. They are labelled separately so the original exercise is not confused with later refactoring.
+
+This repository is intended as a transparent record of an introductory practical, not as evidence of professional bioinformatics research or advanced machine-learning experience. No licence has been added. Do not redistribute course materials or datasets without checking their applicable permissions.

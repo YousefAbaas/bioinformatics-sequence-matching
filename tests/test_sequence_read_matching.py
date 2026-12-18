@@ -152,5 +152,18 @@ class SequenceReadMatchingTests(unittest.TestCase):
         self.assertEqual(naive_exact_matches("AN", "AAN"), [1])
         self.assertEqual(naive_exact_matches("AN", "AAC"), [])
 
+
+    def test_reverse_complement_only_match_is_counted(self):
+        matched, total = count_reads_with_exact_seed_match(
+            "AAACCC", ["GGG"], seed_length=3
+        )
+        self.assertEqual((matched, total), (1, 1))
+
+    def test_multiple_occurrences_count_a_read_only_once(self):
+        matched, total = count_reads_with_exact_seed_match(
+            "AAACCCAAA", ["AAA"], seed_length=3
+        )
+        self.assertEqual((matched, total), (1, 1))
+
 if __name__ == "__main__":
     unittest.main()

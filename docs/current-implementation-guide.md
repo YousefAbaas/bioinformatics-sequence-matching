@@ -85,17 +85,17 @@ In this code, `N` is treated as an ordinary exact-match symbol: `N` matches `N`,
 
 ## 8. What the current tests cover
 
-The seven unit tests check:
+The current validation branch contains 25 unit tests using small synthetic inputs and temporary files. They cover:
 
-1. reverse-complement output;
-2. overlapping, zero-based exact-match positions;
-3. concatenation and uppercasing of a FASTA sequence;
-4. rejection of multiple FASTA records;
-5. reading FASTQ records and respecting a read limit;
-6. rejection of a sequence/quality length mismatch;
-7. checking both orientations and counting a read only once.
+- reverse-complement generation and exact matching at overlapping, zero-based offsets;
+- FASTA sequence concatenation, uppercasing, and rejection of missing, empty, or multiple records;
+- FASTQ record parsing, read limits, malformed headers and separators, truncated records, unsupported DNA symbols, and sequence/quality length mismatches;
+- rejection of non-printable FASTQ quality characters (the quality scores are validated for format but are not interpreted);
+- positive-integer validation for read limits and seed lengths;
+- short reads, empty references, and the literal (non-wildcard) treatment of N;
+- forward and reverse-complement matching, including reverse-only hits and multiple occurrences without double-counting a read.
 
-The tests use small synthetic inputs and temporary files. They do not measure performance or validate biological accuracy on a real sequencing dataset.
+These tests verify the implemented behaviour on controlled examples. They do not measure performance or establish biological accuracy on a real sequencing dataset. The GitHub Actions workflow runs the unit-test suite on pushes and pull requests.
 
 ## 9. Interview practice questions
 

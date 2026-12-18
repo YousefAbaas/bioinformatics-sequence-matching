@@ -12,6 +12,14 @@ This repository documents an introductory Python practical on handling DNA seque
 
 The original coursework script supplied with the practical is preserved in **source/original_practical.py**. The top-level **sequence_read_matching.py** is a separately labelled, cleaned and documented refactor. The refactor adds input validation, command-line arguments, clearer errors and an automated test suite.
 
+## Relevance to Systems Biology and Bioinformatics
+
+This practical provides a small, explainable starting point for working with DNA sequencing data: parsing FASTA/FASTQ records, validating nucleotide symbols, handling reverse-complement orientation, and testing exact sequence matches. These are foundational computational tasks that connect to the broader sequence-data analysis taught in Systems Biology and Bioinformatics.
+
+The project demonstrates implementation discipline through input validation, automated tests, command-line use, documentation, and continuous integration. It does **not** demonstrate a complete sequencing pipeline, biological interpretation, statistical modelling, or production-scale analysis. It has not been benchmarked on real sequencing datasets.
+
+A natural next stage of learning would be to add quality-aware read handling, benchmark against an authorised real dataset, and compare the current naive search with a separately tested indexing or alignment approach. These are future directions, not features claimed by this repository. The project is relevant preparation for further study; it is not evidence by itself of eligibility for, or selection for, the UM NL Brightlands Talent Scholarship or a Brightlands thesis-internship placement.
+
 ## What is implemented
 
 - Reading a single-record reference genome from FASTA.

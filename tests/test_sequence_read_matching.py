@@ -105,5 +105,52 @@ class SequenceReadMatchingTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "pattern must not be empty"):
             naive_exact_matches("", "ACGT")
 
+
+    def test_fastq_reader_rejects_empty_identifier(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            path = Path(temp_dir) / "empty_identifier.fastq"
+            path.write_text("@   \nACGT\n+\nIIII\n", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "Invalid FASTQ header"):
+                read_fastq_sequences(path)
+
+    def test_fastq_limit_only_reads_requested_records(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            path = Path(temp_dir) / "limited.fastq"
+            path.write_text(
+                "@read1\nACGT\n+\nIIII\n"
+                "malformed trailing record\n",
+                encoding="utf-8",
+            )
+            self.assertEqual(read_fastq_sequences(path, limit=1), ["ACGT"])
+
+    def test_fastq_limit_must_be_positive_integer(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            path = Path(temp_dir) / "reads.fastq"
+            path.write_text("@read1\nACGT\n+\nIIII\n", encoding="utf-8")
+            for invalid_limit in (0, -1, 1.5, True):
+                with self.subTest(limit=invalid_limit):
+                    with self.assertRaisesRegex(ValueError, "limit must be a positive integer"):
+                        read_fastq_sequences(path, limit=invalid_limit)
+
+    def test_short_reads_use_their_full_length_as_seed(self):
+        matched, total = count_reads_with_exact_seed_match(
+            "AACCGGTT", ["AAC", "TTT"], seed_length=10
+        )
+        self.assertEqual((matched, total), (1, 2))
+
+    def test_seed_length_must_be_positive_integer(self):
+        for invalid_length in (0, -1, 2.5, True):
+            with self.subTest(seed_length=invalid_length):
+                with self.assertRaisesRegex(ValueError, "seed_length must be a positive integer"):
+                    count_reads_with_exact_seed_match("ACGT", ["AC"], invalid_length)
+
+    def test_empty_reference_is_rejected(self):
+        with self.assertRaisesRegex(ValueError, "reference must not be empty"):
+            count_reads_with_exact_seed_match("", ["AC"], seed_length=2)
+
+    def test_ambiguous_base_n_is_literal_not_a_wildcard(self):
+        self.assertEqual(naive_exact_matches("AN", "AAN"), [1])
+        self.assertEqual(naive_exact_matches("AN", "AAC"), [])
+
 if __name__ == "__main__":
     unittest.main()

@@ -28,7 +28,28 @@ class SequenceReadMatchingTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp_dir:
             path = Path(temp_dir) / "multiple.fa"
             path.write_text(">one\nACGT\n>two\nTGCA\n", encoding="utf-8")
-            with self.assertRaises(ValueError):
+            with self.assertRaisesRegex(ValueError, "more than one"):
+                read_fasta(path)
+
+    def test_fasta_reader_rejects_sequence_before_header(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            path = Path(temp_dir) / "missing_header.fa"
+            path.write_text("ACGT\n", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "before the header"):
+                read_fasta(path)
+
+    def test_fasta_reader_rejects_empty_header(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            path = Path(temp_dir) / "empty_header.fa"
+            path.write_text(">   \nACGT\n", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "Empty FASTA header"):
+                read_fasta(path)
+
+    def test_fasta_reader_rejects_empty_record(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            path = Path(temp_dir) / "empty_record.fa"
+            path.write_text(">reference\n", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "non-empty FASTA record"):
                 read_fasta(path)
 
     def test_fastq_reader(self):

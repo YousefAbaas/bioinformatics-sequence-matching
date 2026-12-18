@@ -112,7 +112,7 @@ Try answering these aloud without reading the guide:
 9. Are FASTQ quality scores used? What validation is performed on them?
 10. Name three limitations that prevent this from being described as a production read aligner.
 
-A strong interview answer should distinguish clearly between what the code does, what the wider course covered, and what could be implemented as future work.
+A strong interview answer should distinguish clearly between what the code does, what the wider course covered, what you personally contributed, and what could be implemented as future work. Follow applicable academic rules on disclosing AI assistance, and be prepared to explain every implementation choice.
 
 ## 10. Suggested next learning step
 
@@ -134,7 +134,7 @@ These tasks are relevant to the computational side of Systems Biology and Bioinf
 
 ### How to discuss the project in an academic application or interview
 
-Describe it as an educational DNA read-matching practical that you independently organised, refactored, validated, tested, and documented. Explain one concrete example of forward/reverse-complement matching and be ready to discuss the limitations of exact seed matching.
+Describe it as an educational DNA read-matching practical that you worked to organise, refactor, validate, test, and document. Be precise about your personal contribution and disclose collaboration or AI assistance where required. Explain one concrete example of forward/reverse-complement matching and be ready to discuss the limitations of exact seed matching.
 
 Do not describe the repository as a production read mapper, a complete sequencing pipeline, or a real-world biomedical discovery. The tests use synthetic examples; no real-dataset performance benchmark or biological validation is reported.
 
@@ -143,4 +143,6 @@ Do not describe the repository as a production read mapper, a complete sequencin
 A future research-oriented extension could investigate quality-aware read filtering, evaluate the method on an authorised public sequencing dataset, and compare naive exact matching with an indexed or alignment-based method. Each extension should have its own tests, reproducible benchmark, and explicit description of assumptions. None of these extensions is implemented in the current repository.
 
 For the UM NL Brightlands Talent Scholarship, this project can support the academic-fit narrative for the MSc Systems Biology and Bioinformatics. It cannot replace the scholarship's broader evidence of academic excellence, active citizenship, personal development potential, ambassador commitment, or willingness to complete the mandatory thesis-internship assignment for a Brightlands company.
+
+For a concise, consistent explanation of the transition from Informatics Engineering to bioinformatics—including application wording, interview framing, and a realistic learning progression—see [Academic Positioning: From Informatics Engineering to Bioinformatics](academic-positioning.md).
 
